@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: springboot-idempotent-api
+
+  # H2 In-Memory Database
+  datasource:
+    url: jdbc:h2:mem:idempotent_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # JPA / Hibernate
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  # H2 Console — accessible at http://localhost:8080/h2-console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+
+  # Jackson — use ISO-8601 date strings (not timestamps) for consistent caching
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+    default-property-inclusion: NON_NULL
+
+server:
+  port: 8080
+
+# SpringDoc / Swagger UI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    display-request-duration: true
+    groups-order: ASC
+    operations-sorter: alpha
+    disable-swagger-default-url: true
+    tags-sorter: alpha
+  show-actuator: false
+
+logging:
+  level:
+    com.example.idempotent: INFO
+    org.hibernate.SQL: WARN
